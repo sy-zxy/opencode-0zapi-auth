@@ -1,4 +1,4 @@
-# opencode-ozapi-auth
+# opencode-0zapi-auth
 
 A Magpie provider plugin that adds the **New API (one-api) deployment at
 `https://newapi.0z.hk`** as a provider. It is OpenAI-compatible and signed in
@@ -19,13 +19,13 @@ with an API key:
 A packaged tarball ships beside the plugin folder:
 
 ```
-magpie plugin add opencode-ozapi-auth-1.0.0.tgz
+magpie plugin add opencode-0zapi-auth-1.0.0.tgz
 ```
 
 A checkout folder works too, as does a git spec:
 
 ```
-magpie plugin add ./magpie-plugins/opencode-ozapi-auth
+magpie plugin add ./magpie-plugins/opencode-0zapi-auth
 magpie plugin add <git-url-of-the-plugin>
 ```
 
@@ -36,12 +36,12 @@ path / package).
 
 | field | value |
 | --- | --- |
-| id | `ozapi` |
-| name | OZ API |
+| id | `0zapi` |
+| name | 0z API |
 | API | `https://newapi.0z.hk/v1` |
 | site | `https://newapi.0z.hk` |
 
-The provider id is `ozapi`, so its models are listed as `ozapi/<model>`.
+The provider id is `0zapi`, so its models are listed as `0zapi/<model>`.
 
 ## Pointing at another deployment
 
@@ -49,6 +49,6 @@ Set these before Magpie loads the plugin to serve another New API relay:
 
 | variable | meaning | default |
 | --- | --- | --- |
-| `OZAPI_BASE` | the relay's `/v1` base URL | `https://newapi.0z.hk/v1` |
-| `OZAPI_ID` | the provider id | `ozapi` |
-| `OZAPI_WEBSITE` | the card's website link | `https://newapi.0z.hk` |
+| `0ZAPI_BASE` | the relay's `/v1` base URL | `https://newapi.0z.hk/v1` |
+| `0ZAPI_ID` | the provider id | `0zapi` |
+| `0ZAPI_WEBSITE` | the card's website link | `https://newapi.0z.hk` |

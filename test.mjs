@@ -3,7 +3,7 @@
 import http from "node:http"
 
 const PORT = 0
-const KEY = "sk-test-123"
+  const KEY = "sk-test-123"
 
 const server = http.createServer((req, res) => {
   const auth = req.headers.authorization || ""
@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify({
       object: "list",
       data: [
-        { id: "gpt-4o", object: "model", owned_by: "oz" },
+        { id: "gpt-4o", object: "model", owned_by: "0z" },
         { id: "claude-3-5-sonnet", object: "model", owned_by: "anthropic", context_length: 200000, max_output_tokens: 8192 },
       ],
     }))
@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
       res.end(JSON.stringify({
         id: "chatcmpl-test",
         model: JSON.parse(body).model,
-        choices: [{ index: 0, message: { role: "assistant", content: "hi from oz" }, finish_reason: "stop" }],
+        choices: [{ index: 0, message: { role: "assistant", content: "hi from 0z" }, finish_reason: "stop" }],
         usage: { prompt_tokens: 1, completion_tokens: 2, total_tokens: 3 },
       }))
     })
@@ -55,10 +55,10 @@ const server = http.createServer((req, res) => {
 
 await new Promise((r) => server.listen(PORT, "127.0.0.1", r))
 const addr = "http://127.0.0.1:" + server.address().port
-process.env.OZAPI_BASE = addr + "/v1"
+process.env["0ZAPI_BASE"] = addr + "/v1"
 
-const { OzAPI } = await import("./index.js")
-const plugin = await OzAPI()
+const { _0zAPI } = await import("./index.js")
+const plugin = await _0zAPI()
 const assert = (cond, msg) => {
   if (!cond) throw new Error("FAIL: " + msg)
   console.log("ok: " + msg)
@@ -67,8 +67,8 @@ const assert = (cond, msg) => {
 // 1. config declares the provider with the relay's base and site.
 const cfg = {}
 await plugin.config(cfg)
-const prov = cfg.provider.ozapi
-assert(prov, "config declares provider ozapi")
+const prov = cfg.provider["0zapi"]
+assert(prov, "config declares provider 0zapi")
 assert(prov.api === addr + "/v1", "provider api is the relay's /v1 base")
 assert(prov.website === "https://newapi.0z.hk", "provider website is newapi.0z.hk")
 assert(prov.npm === "@ai-sdk/openai-compatible", "provider is openai-compatible")
@@ -97,7 +97,7 @@ const r = await loaded.fetch(addr + "/v1/chat/completions", {
 })
 assert(r.ok, "loader.fetch reaches the relay's chat/completions")
 const chat = await r.json()
-assert(chat.choices[0].message.content === "hi from oz", "loader.fetch returns the relay's reply")
+assert(chat.choices[0].message.content === "hi from 0z", "loader.fetch returns the relay's reply")
 
 // 5. usage reads the relay's billing: the amount spent and the token share.
 const usage = await plugin.auth.usage(async () => ({ type: "api", key: KEY }))

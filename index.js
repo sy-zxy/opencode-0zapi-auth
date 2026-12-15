@@ -3,23 +3,23 @@
 // API key, the model list is read from its /v1/models, and chat requests are
 // forwarded to its /v1 base with the key as a Bearer token.
 //
-// Point it at another New API deployment with OZAPI_BASE (its /v1 base),
-// OZAPI_ID (the provider id) and OZAPI_WEBSITE (the card's link).
+// Point it at another New API deployment with 0ZAPI_BASE (its /v1 base),
+// 0ZAPI_ID (the provider id) and 0ZAPI_WEBSITE (the card's link).
 
-const ID = process.env.OZAPI_ID || "ozapi"
-const BASE = (process.env.OZAPI_BASE || "https://newapi.0z.hk/v1").replace(/\/+$/, "")
-const WEBSITE = process.env.OZAPI_WEBSITE || "https://newapi.0z.hk"
+const ID = process.env["0ZAPI_ID"] || "0zapi"
+const BASE = (process.env["0ZAPI_BASE"] || "https://newapi.0z.hk/v1").replace(/\/+$/, "")
+const WEBSITE = process.env["0ZAPI_WEBSITE"] || "https://newapi.0z.hk"
 
 // num reads a whole number an API may give for a model's limit, or undefined.
 const num = (v) => (typeof v === "number" && isFinite(v) && v > 0 ? Math.round(v) : undefined)
 // centsTo reads a whole number of cents (an OpenAI billing amount) as dollars, or undefined.
 const centsTo = (c) => (typeof c === "number" && isFinite(c) ? c / 100 : undefined)
 
-export const OzAPI = async () => ({
+export const _0zAPI = async () => ({
   config: async (cfg) => {
     cfg.provider ??= {}
     cfg.provider[ID] = {
-      name: "OZ API",
+      name: "0z API",
       npm: "@ai-sdk/openai-compatible",
       api: BASE,
       website: WEBSITE,
