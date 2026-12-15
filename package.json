@@ -1,0 +1,12 @@
+{
+  "name": "opencode-ozapi-auth",
+  "version": "1.0.0",
+  "description": "Magpie provider plugin for the New API (one-api) deployment at newapi.0z.hk: OpenAI-compatible, API-key sign-in, models from /v1/models.",
+  "type": "module",
+  "main": "index.js",
+  "magpie": {
+    "providers": {
+      "ozapi": {}
+    }
+  }
+}
